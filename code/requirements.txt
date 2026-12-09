@@ -1,0 +1,14 @@
+# numpy < 1.25 is needed to reproduce the published numbers exactly: from 1.25 on,
+# np.argsort breaks ties differently, which changes the n-grams that
+# TfidfVectorizer(max_features=d) keeps (Procrustes P@1 moves by up to ~2 points).
+# numpy 1.24 has wheels up to Python 3.11.
+numpy>=1.24,<1.25
+scipy>=1.10
+scikit-learn>=1.2
+pandas>=2.0
+openpyxl>=3.1
+matplotlib>=3.7
+# optional: GPU acceleration only. Results match CPU except at d = 1000, where
+# X_tr^T Z_tr is rank-deficient and the Procrustes rotation is not unique on its
+# null space, so a few near-tied held-out queries can change with the SVD routine.
+# torch>=2.0

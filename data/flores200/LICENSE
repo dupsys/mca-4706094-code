@@ -1,0 +1,15 @@
+FLORES-200 is released by Meta AI under the Creative Commons
+Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Only the dev and devtest splits for seven language codes are redistributed
+here (yor_Latn, zul_Latn, hau_Latn, amh_Ethi, swh_Latn, ibo_Latn, eng_Latn).
+The full 204-language release is at
+https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz
+
+If you use this data, cite:
+
+  NLLB Team, Marta R. Costa-jussa, James Cross, Onur Celebi, Maha Elbayad,
+  Kenneth Heafield, Kevin Heffernan, et al. "No Language Left Behind: Scaling
+  Human-Centered Machine Translation." arXiv:2207.04672, 2022.

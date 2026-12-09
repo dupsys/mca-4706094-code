@@ -1,0 +1,4 @@
+NTREX-128 (Federmann, Kocmi and Xin, 2022, SUMEval), https://github.com/MicrosoftTranslator/NTREX
+Files: NTREX-128/newstest2019-src.eng.txt (English source) and the reference translations for
+yor, zul, hau, amh, swa, ibo. Licence: CC BY-SA 4.0 (LICENSE.md). Downloaded 2026-11-27 for the
+domain-shift test of Revision V2 (code/scripts/run_domain_shift.py). Pairing is by line index.

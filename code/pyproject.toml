@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anisomorphism"
+version = "1.0.0"
+description = "Anisomorphism-aware cross-lingual alignment for low-resource African languages"
+readme = "README.md"
+requires-python = ">=3.9,<3.12"  # numpy 1.24 (see requirements.txt)
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.24,<1.25", "scipy>=1.10", "scikit-learn>=1.2",
+    "pandas>=2.0", "openpyxl>=3.1", "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

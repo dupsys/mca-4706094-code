@@ -1,0 +1,19 @@
+# Exact versions with which the V2 results were produced (CPU; Python 3.11).
+# numpy < 1.25 is required for bit-identical TF-IDF vocabularies (see requirements.txt).
+numpy==1.24.4
+scipy==1.11.4
+scikit-learn==1.2.1
+joblib==1.2.0
+threadpoolctl==3.1.0
+pandas==2.1.4
+openpyxl>=3.1
+matplotlib==3.8.4
+shap==0.44.1
+numba==0.58.1
+llvmlite==0.41.1
+lime==0.2.0.1
+scikit-image==0.22.0
+# encoders (LaBSE / AfroXLMR); not needed for the tests
+# torch==2.4.0
+# transformers==4.46.3
+# tokenizers==0.20.3
