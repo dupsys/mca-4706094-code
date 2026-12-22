@@ -22,6 +22,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src'))
 from anisomorphism.alignment import DIM
 
@@ -36,6 +37,7 @@ NAMES = {'yoruba': 'Yorùbá', 'isizulu': 'isiZulu', 'hausa': 'Hausa',
 # categorical slots 1-3 of the reference palette, in fixed order
 COL = {'tfidf': '#2a78d6', 'labse': '#eb6834', 'afroxlmr': '#1baf7a'}
 INK, MUTED, GRID = '#0b0b0b', '#52514e', '#e4e3df'
+TINT = {COL['tfidf']: '#cfe0f6', COL['labse']: '#fadbcc'}   # light fills for hatched (absent) bars
 FEAT = {'tfidf': 'TF-IDF', 'labse': 'LaBSE', 'afroxlmr': 'AfroXLMR'}
 MAPS = {'identity': 'no map', 'procrustes': 'Procrustes', 'cca': 'CCA-10 + Proc.', 'ridge': 'ridge CCA + Proc.'}
 ROWS = [('tfidf', 'procrustes'), ('tfidf', 'cca'), ('tfidf', 'ridge'),
@@ -299,14 +301,16 @@ def fig_example(out, lang='yoruba', seed=0, top=10):
               (2 * (phi_d - phi_g), bad, 'contribution to the lexical margin')]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1))
     info = {}
+    any_absent = False
     for ax, (v, q, xl) in zip(axes, panels):
         idx = np.argsort(-np.abs(v))[:top][::-1]
         pres = ex.present_mask(Xr[q])[idx]
         col = np.where(v[idx] >= 0, COL['tfidf'], COL['labse'])
         ax.barh(np.arange(top), v[idx], color=col, height=0.7,
                 alpha=1.0, edgecolor='white', lw=0.8)
-        for k in np.where(~pres)[0]:
-            ax.barh(k, v[idx][k], color='white', height=0.7, edgecolor=col[k], lw=1.0, hatch='////')
+        any_absent |= bool((~pres).any())
+        for k in np.where(~pres)[0]:   # absent n-gram: light tint of its sign colour, hatched
+            ax.barh(k, v[idx][k], color=TINT[col[k]], height=0.7, edgecolor=col[k], lw=1.0, hatch='////')
         ax.set_yticks(np.arange(top))
         ax.set_yticklabels([show(g) for g in names[idx]])
         ax.axvline(0, color=MUTED, lw=0.6)
@@ -316,11 +320,14 @@ def fig_example(out, lang='yoruba', seed=0, top=10):
     axes[0].set_title(f'correct query (gold ranked 1)', color=INK, fontsize=9, loc='left')
     axes[1].set_title(f'failed query (lexical {mg["lexical"]:+.3f}, hubness {mg["hubness"]:+.3f})',
                       color=INK, fontsize=9, loc='left')
-    h = [Line2D([], [], color=MUTED, lw=6, label='n-gram present'),
-         Line2D([], [], color=MUTED, lw=0, marker='s', ms=8, mfc='white', mec=MUTED, label='n-gram absent (hatched)'),
-         Line2D([], [], color=COL['tfidf'], lw=6, label='positive'),
-         Line2D([], [], color=COL['labse'], lw=6, label='negative')]
-    fig.legend(handles=h, loc='lower center', ncol=4, frameon=False)
+    # legend keys drawn as bar-like boxes; the present/absent keys appear only when
+    # a hatched (absent) bar is actually shown, so every key matches a bar
+    h = [Patch(facecolor=COL['tfidf'], edgecolor=COL['tfidf'], label='positive'),
+         Patch(facecolor=COL['labse'], edgecolor=COL['labse'], label='negative')]
+    if any_absent:
+        h = [Patch(facecolor=MUTED, edgecolor=MUTED, label='n-gram present (solid)'),
+             Patch(facecolor='#d9d8d4', edgecolor=MUTED, hatch='////', label='n-gram absent (hatched)')] + h
+    fig.legend(handles=h, loc='lower center', ncol=len(h), frameon=False, handlelength=2.2, handleheight=1.1)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.savefig(out, bbox_inches='tight')
     plt.close(fig)
