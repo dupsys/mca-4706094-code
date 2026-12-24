@@ -167,13 +167,24 @@ def fig_topk_controls(out):
             style(ax); ax.grid(axis='y', color=GRID, lw=0.6); ax.tick_params(labelsize=6.5)
     axes[0, 0].set_ylabel('Procrustes\nΔ held-out P@1')
     axes[1, 0].set_ylabel('ridge CCA\nΔ held-out P@1')
-    fig.supxlabel('source n-grams removed, k', fontsize=8, color=INK, y=0.1)
-    h = [Line2D([], [], color=mcol['procrustes'], lw=1.8, marker='o', ms=3, label='top-k by training attribution (Procrustes / ridge CCA)'),
-         Line2D([], [], color=MUTED, lw=1.3, ls='--', label='random k (mean; band: 2.5-97.5% of 100 draws)'),
-         Line2D([], [], color=INK, lw=1.3, ls=':', label='document-frequency matched'),
-         Line2D([], [], color=COL['labse'], lw=1.2, ls='-.', label='k most frequent')]
-    fig.legend(handles=h, loc='lower center', ncol=2, frameon=False, fontsize=6.5)
-    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    fig.supxlabel('source n-grams removed, k', fontsize=8, color=INK, y=0.165)
+    # every colour, line style and band in the panels has its own legend key:
+    # line + band are drawn together (tuple handle) exactly as in the panels
+    def band(c, a):
+        return Patch(facecolor=c, alpha=a, lw=0)
+    h = [(band(mcol['procrustes'], 0.15), Line2D([], [], color=mcol['procrustes'], lw=1.8, marker='o', ms=3)),
+         (band(mcol['ridge'], 0.15), Line2D([], [], color=mcol['ridge'], lw=1.8, marker='o', ms=3)),
+         (band(MUTED, 0.18), Line2D([], [], color=MUTED, lw=1.3, ls='--')),
+         Line2D([], [], color=INK, lw=1.3, ls=':'),
+         Line2D([], [], color=COL['labse'], lw=1.2, ls='-.')]
+    labels = ['top-k by training attribution, Procrustes (band: 95% CI)',
+              'top-k by training attribution, ridge CCA (band: 95% CI)',
+              'k random: mean of 100 draws (band: 2.5\u201397.5% range)',
+              'k matched in document frequency (mean of 20 sets)',
+              'k most frequent']
+    fig.legend(h, labels, loc='lower center', ncol=2, frameon=False, fontsize=6.5,
+               handlelength=2.6, handleheight=1.3, columnspacing=2.5)
+    fig.tight_layout(rect=(0, 0.19, 1, 1))
     fig.savefig(out, bbox_inches='tight')
     plt.close(fig)
 
